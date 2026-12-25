@@ -1,0 +1,19 @@
+name: Build Jarvis Pair (Shizuku Engine)
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JarvisPair-Shizuku-APK
+          path: manager/build/outputs/apk/debug/*.apk
